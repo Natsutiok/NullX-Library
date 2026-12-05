@@ -1,0 +1,2151 @@
+--[[
+    ═══════════════════════════════════════════════════════════════════════════
+    NullX - THEMES REPOSITORY
+    ═══════════════════════════════════════════════════════════════════════════
+    
+    Archivo externo de temas para NullX UI Library
+    
+    CÓMO AGREGAR UN TEMA NUEVO:
+    1. Agrega tu tema en la tabla Themes = { ... }
+    2. Agrégalo en Order = { ... } donde quieras que aparezca
+    3. ⚠️ OBLIGATORIO: Incrementa el número de Version (ej: 2 → 3)
+    4. Sube el cambio al repo
+    5. La librería lo detectará automáticamente la próxima vez que cargue
+    
+    ⚠️ ADVERTENCIA CRÍTICA PARA CUALQUIER IA O DESARROLLADOR ⚠️
+    ════════════════════════════════════════════════════════════
+    SIEMPRE que modifiques este archivo (agregar tema, editar colores,
+    cambiar imagen, cambiar sonido, cambiar effect, etc.) DEBES
+    incrementar el número de Version EN LA MISMA EDICIÓN.
+    
+    ❌ MAL: Editas temas pero dejas Version = 2
+    ✅ BIEN: Editas temas y cambias Version = 2 → Version = 3
+    
+    Si NO incrementas Version, el sistema de caché de la librería
+    ignorará tus cambios y los usuarios seguirán viendo la versión
+    vieja. El tema nuevo NO aparecerá aunque esté bien escrito.
+    
+    REGLA: Version debe incrementarse con CADA subida al repo.
+    ════════════════════════════════════════════════════════════
+    
+    CAMPOS POR TEMA:
+    - Palette:        Los 8 colores del tema (OBLIGATORIO)
+    - Sound:          rbxassetid del sonido de click (opcional)
+    - Background:     rbxassetid de imagen de fondo para el área de contenido (opcional)
+    - Effect:         Efecto de texto automático (opcional, default "Off")
+    - Images:         Tabla de rbxassetids para slideshow en el área de contenido (opcional)
+    - ImageInterval:  Segundos entre imágenes del slideshow (default 5)
+    - TitleBarImage:  rbxassetid de imagen decorativa para la barra de título (opcional)
+    - TabListImage:   rbxassetid de imagen decorativa para la barra de pestañas (opcional)
+    - TabIcons:       Tabla { Pestaña = "rbxassetid://..." } para cambiar los iconos de las
+                      pestañas con este tema (opcional). La clave es el nombre en inglés de la
+                      pestaña: Home, Favs, Themes, Effects, Shaders, Settings, Chat, Credits,
+                      Logo, Classic, Spotify, Fan Art, Move, Map, Extra, Emote, Avatar, All
+                      (también acepta el nombre en español). Las pestañas que no aparezcan
+                      conservan su icono original.
+    - TabIconPack:    Nombre de un pack de la tabla IconPacks (opcional). El pack es una tabla con
+                      el mismo formato que TabIcons y puede compartirse entre muchos temas, así una
+                      pestaña nueva se agrega una sola vez al pack y no en cada tema.
+                      Prioridad por pestaña: TabIcons del tema > pack > icono original.
+    - WindowIcons:    Tabla { Search, Minimize, Maximize, Close } con rbxassetid para cambiar los
+                      iconos de la lupa, -, cuadrado y X (opcional). Los que falten conservan el
+                      icono original.
+    - IconSizes:      Tabla de tamaños en píxeles (opcional): Tab = iconos de pestañas (defecto 24,
+                      de 12 a 32), Window = botones -, cuadrado y X (28, de 16 a 30), Search = lupa
+                      (22, de 14 a 30), Counter = icono de jugadores (24, de 14 a 28).
+    NOTA: el gato de Halloween con calabazas solo se muestra con el tema Dark.
+
+    COLORES OPCIONALES DENTRO DE Palette (si faltan, se usa el valor por defecto):
+    - SliderTrack:    pista del slider                          (defecto: AccentOff)
+    - SliderFill:     relleno del slider                        (defecto: Accent)
+    - SliderThumb:    perilla y brillo del slider               (defecto: Accent)
+    - Border:         borde animado de la ventana principal     (defecto: Accent)
+    - TabActive:      fondo de la pestaña activa                (defecto: RGB(225, 100, 0))
+    - TabIcon:        color con que se tiñen los iconos de las
+                      pestañas                                  (defecto: sin tinte)
+    - BorderLight:    brillo que recorre el borde de la ventana (defecto: Border más claro)
+    - TitleText:      color del nombre de la ventana (pulsa de
+                      negro a este color)                       (defecto: Accent)
+    - SubText:        color del texto de abajo del boombox      (defecto: Accent)
+    - Counter:        color del icono y número de jugadores     (defecto: Accent)
+    - WindowIcon:     color de los iconos lupa, -, cuadrado, X  (defecto: Text)
+    - PillBackground: fondo del boombox                         (defecto: AccentOff)
+    - PillBorder:     color del borde del boombox               (defecto: Accent)
+    - PillBorderAlt:  color del centro del degradado del borde
+                      del boombox                               (defecto: PillBorder más claro)
+    
+    EFECTOS DISPONIBLES:
+    "Off", "WhiteCyan", "WhitePink", "Rainbow", "RainbowDarkWhite",
+    "CatRainbow", "ErisRainbow", "ShylfieRainbow", "SukunaRainbow"
+    
+    ═══════════════════════════════════════════════════════════════════════════
+]]
+
+--// Helper local para colores (funciona dentro de loadstring en Roblox)
+local function RGB(r, g, b)
+    return Color3.fromRGB(r, g, b)
+end
+
+--// Sonido de click por defecto (para temas sin sonido personalizado)
+local DEFAULT_SOUND = "rbxassetid://138567614125924"
+
+return {
+
+    --// Versión del archivo (incrementar al hacer cambios)
+    Version = 23,
+
+    --// Tema por defecto
+    DefaultTheme = "Dark",
+
+    --// Orden en que aparecen los botones en la pestaña Temas
+    Order = {
+        "DarkV0", "Dark", "Senju", "SenjuV2", "Navidad", "DarkV2",
+        "Red", "RedV2",
+        "Pink", "PinkV2", "PinkV3", "PinkV4", "PinkV5", "PinkV6", "PinkV7",
+        "Blue", "BlueV2",
+        "White", "WhiteV2", "WhiteV3", "WhiteAndDark",
+        "Green", "NaranjaV1", "VioletaV1",
+        "CatV1",
+        "LightV1",
+        "ErisV1",
+        "ShylfieV1",
+        "SukunaV1", "SukunaV2", "MakiV1",
+        "V1", "V2", "V3", "V4", "V5", "V6", "V9", "V10", "V11", "V14", "V15",
+        "V16", "V17", "V18", "V19", "V20", "V21", "V22", "V23",
+        "V25", "V26", "V27", "V29", "V30", "V31", "V32",
+        "V34", "V35", "V36", "V37", "V38", "V39", "V40",
+        "V42", "V43", "V44", "V45", "V46", "V47", "V48", "V49", "V50", "V51", "V52",
+        "V53", "V54", "V56", "V57", "V58", "V59", "V60", "V61", "V62", "V63", "V64", "V65", "V66", "V67", "V68",
+        "CatV2", "CatV3", "CatV4", "CatV5", "CatV6",
+        "FocaV1", "FocaV2", "FocaV3", "FocaV4", "FocaV5",
+        "Nullax",
+        "PibbleV1",
+        "BetaV1", "NewV1",
+    },
+
+    --// Packs de iconos de pestañas (opcional). Un tema los usa con TabIconPack = "NombreDelPack".
+    --// Clave = nombre de la pestaña (ver TabIcons en el encabezado).
+    IconPacks = {
+        --// EjemploPack = {
+        --//     Move = "rbxassetid://0",
+        --//     Map  = "rbxassetid://0",
+        --// },
+    },
+
+    --// Todos los temas
+    Themes = {
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS OSCUROS
+        --// ════════════════════════════════════════════════════════════════
+
+        --// DarkV0: fondo animado en blanco y negro (sprite de 108 frames)
+        DarkV0 = {
+            Palette = {
+                Background  = RGB(26, 26, 26),       -- #1a1a1a (medido en las hojas)
+                Secondary   = RGB(0, 0, 0),          -- #000000 (medido en las hojas)
+                AccentOff   = RGB(64, 64, 64),       -- gris de la pista apagada
+                Text        = RGB(245, 243, 244),    -- #f5f3f4 (medido en las hojas)
+                TextDim     = RGB(229, 229, 229),    -- #e5e5e5 (medido en las hojas)
+                Stroke      = RGB(229, 229, 229),    -- #e5e5e5 (medido en las hojas)
+                Accent      = RGB(255, 255, 255),    -- #ffffff (medido en las hojas)
+                ToggleOn    = RGB(255, 255, 255),    -- blanco
+                TabActive   = RGB(64, 64, 64),       -- gris oscuro (el texto de pestaña es blanco)
+            },
+            Sound      = DEFAULT_SOUND,
+            Sprite = {
+                SheetIds = {
+                    "rbxassetid://76831323530519",
+                    "rbxassetid://78803877761599",
+                    "rbxassetid://131327124213309",
+                    "rbxassetid://140026232271333",
+                    "rbxassetid://131346260199848",
+                    "rbxassetid://81808360851939",
+                },
+                Columns        = 4,
+                Rows           = 5,
+                FrameWidth     = 256,
+                FrameHeight    = 192,
+                FramesPerSheet = { 20, 20, 20, 20, 20, 8 },
+                FPS            = 24,
+            },
+            Effect     = "Off",
+        },
+
+        Dark = {
+            Palette = {
+                Background = RGB(24, 24, 27),
+                Secondary  = RGB(40, 40, 45),
+                AccentOff  = RGB(58, 58, 64),
+                Text       = RGB(255, 185, 30),
+                TextDim    = RGB(160, 160, 165),
+                Stroke     = RGB(90, 90, 96),
+                Accent     = RGB(255, 255, 255),
+                ToggleOn   = RGB(52, 199, 89),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://97998238819608",
+            Effect     = "Off",
+        },
+
+        DarkV2 = {
+            Palette = {
+                Background = RGB(15, 15, 18),
+                Secondary  = RGB(30, 30, 36),
+                AccentOff  = RGB(50, 50, 58),
+                Text       = RGB(245, 245, 248),
+                TextDim    = RGB(165, 165, 172),
+                Stroke     = RGB(80, 80, 90),
+                Accent     = RGB(255, 255, 255),
+                ToggleOn   = RGB(52, 199, 89),
+            },
+            Sound      = "rbxassetid://139804904213958",
+            Background = "rbxassetid://105596249630448",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS ROJOS
+        --// ════════════════════════════════════════════════════════════════
+
+        Red = {
+            Palette = {
+                Background = RGB(40, 10, 15),
+                Secondary  = RGB(70, 20, 30),
+                AccentOff  = RGB(120, 40, 60),
+                Text       = RGB(255, 230, 230),
+                TextDim    = RGB(220, 150, 160),
+                Stroke     = RGB(220, 80, 100),
+                Accent     = RGB(255, 100, 120),
+                ToggleOn   = RGB(255, 100, 120),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://88289923848664",
+            Effect     = "Off",
+        },
+
+        RedV2 = {
+            Palette = {
+                Background = RGB(50, 12, 20),
+                Secondary  = RGB(80, 25, 40),
+                AccentOff  = RGB(120, 45, 70),
+                Text       = RGB(255, 235, 235),
+                TextDim    = RGB(225, 160, 170),
+                Stroke     = RGB(220, 100, 130),
+                Accent     = RGB(255, 120, 150),
+                ToggleOn   = RGB(255, 120, 150),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://118635431058555",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS ROSAS
+        --// ════════════════════════════════════════════════════════════════
+
+        Pink = {
+            Palette = {
+                Background = RGB(35, 15, 25),
+                Secondary  = RGB(60, 25, 45),
+                AccentOff  = RGB(100, 50, 80),
+                Text       = RGB(255, 240, 245),
+                TextDim    = RGB(220, 170, 200),
+                Stroke     = RGB(230, 150, 200),
+                Accent     = RGB(255, 170, 220),
+                ToggleOn   = RGB(255, 170, 220),
+            },
+            Sound      = "rbxassetid://15675081158",
+            Background = "rbxassetid://129299161197887",
+            Effect     = "Off",
+        },
+
+        PinkV2 = {
+            Palette = {
+                Background = RGB(240, 200, 220),
+                Secondary  = RGB(255, 215, 235),
+                AccentOff  = RGB(230, 180, 210),
+                Text       = RGB(60, 20, 40),
+                TextDim    = RGB(100, 50, 80),
+                Stroke     = RGB(220, 150, 190),
+                Accent     = RGB(255, 100, 170),
+                ToggleOn   = RGB(255, 100, 170),
+            },
+            Sound      = "rbxassetid://136022651109523",
+            Background = "rbxassetid://140206818990660",
+            Effect     = "Off",
+        },
+
+        PinkV3 = {
+            Palette = {
+                Background = RGB(200, 140, 180),
+                Secondary  = RGB(220, 160, 200),
+                AccentOff  = RGB(180, 120, 160),
+                Text       = RGB(255, 240, 250),
+                TextDim    = RGB(220, 180, 210),
+                Stroke     = RGB(230, 130, 190),
+                Accent     = RGB(255, 80, 160),
+                ToggleOn   = RGB(255, 80, 160),
+            },
+            Sound      = "rbxassetid://75880354609739",
+            Background = "rbxassetid://122685629557229",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS AZULES
+        --// ════════════════════════════════════════════════════════════════
+
+        Blue = {
+            Palette = {
+                Background = RGB(10, 20, 40),
+                Secondary  = RGB(20, 40, 70),
+                AccentOff  = RGB(40, 70, 120),
+                Text       = RGB(230, 240, 255),
+                TextDim    = RGB(150, 180, 220),
+                Stroke     = RGB(80, 140, 220),
+                Accent     = RGB(100, 180, 255),
+                ToggleOn   = RGB(100, 180, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://136072951221172",
+            Effect     = "Off",
+        },
+
+        BlueV2 = {
+            Palette = {
+                Background = RGB(30, 50, 90),
+                Secondary  = RGB(50, 80, 140),
+                AccentOff  = RGB(70, 110, 170),
+                Text       = RGB(240, 245, 255),
+                TextDim    = RGB(180, 200, 240),
+                Stroke     = RGB(100, 160, 240),
+                Accent     = RGB(120, 200, 255),
+                ToggleOn   = RGB(120, 200, 255),
+            },
+            Sound      = "rbxassetid://118574877365368",
+            Background = "rbxassetid://107573562621514",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS BLANCOS
+        --// ════════════════════════════════════════════════════════════════
+
+        White = {
+            Palette = {
+                Background = RGB(255, 255, 255),
+                Secondary  = RGB(232, 232, 232),
+                AccentOff  = RGB(200, 200, 200),
+                Text       = RGB(0, 0, 0),
+                TextDim    = RGB(120, 120, 120),
+                Stroke     = RGB(0, 0, 0),
+                Accent     = RGB(0, 0, 0),
+                ToggleOn   = RGB(52, 199, 89),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://129555461947864",
+            Effect     = "Off",
+        },
+
+        WhiteV2 = {
+            Palette = {
+                Background = RGB(255, 255, 255),
+                Secondary  = RGB(245, 245, 245),
+                AccentOff  = RGB(220, 220, 220),
+                Text       = RGB(20, 20, 25),
+                TextDim    = RGB(100, 100, 110),
+                Stroke     = RGB(180, 180, 185),
+                Accent     = RGB(50, 50, 60),
+                ToggleOn   = RGB(52, 199, 89),
+            },
+            Sound      = "rbxassetid://140043289814504",
+            Background = "rbxassetid://90931437124122",
+            Effect     = "Off",
+        },
+
+        WhiteV3 = {
+            Palette = {
+                Background = RGB(255, 255, 255),
+                Secondary  = RGB(248, 248, 248),
+                AccentOff  = RGB(230, 230, 230),
+                Text       = RGB(30, 30, 35),
+                TextDim    = RGB(100, 100, 110),
+                Stroke     = RGB(150, 150, 160),
+                Accent     = RGB(0, 180, 220),
+                ToggleOn   = RGB(0, 180, 220),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://88768864762169",
+            Effect     = "Off",
+        },
+
+        WhiteAndDark = {
+            Palette = {
+                Background = RGB(240, 240, 240),
+                Secondary  = RGB(200, 200, 200),
+                AccentOff  = RGB(170, 170, 170),
+                Text       = RGB(40, 40, 45),
+                TextDim    = RGB(110, 110, 120),
+                Stroke     = RGB(100, 100, 110),
+                Accent     = RGB(0, 0, 0),
+                ToggleOn   = RGB(52, 199, 89),
+            },
+            Sound      = "rbxassetid://139239108826837",
+            Background = "rbxassetid://85320264713056",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS DE COLOR
+        --// ════════════════════════════════════════════════════════════════
+
+        Green = {
+            Palette = {
+                Background = RGB(20, 50, 35),
+                Secondary  = RGB(35, 80, 55),
+                AccentOff  = RGB(60, 120, 90),
+                Text       = RGB(230, 255, 240),
+                TextDim    = RGB(160, 220, 190),
+                Stroke     = RGB(100, 200, 140),
+                Accent     = RGB(120, 220, 160),
+                ToggleOn   = RGB(100, 220, 140),
+            },
+            Sound      = "rbxassetid://9112751731",
+            Background = "rbxassetid://86357167554483",
+            Effect     = "Off",
+        },
+
+        NaranjaV1 = {
+            Palette = {
+                Background = RGB(50, 30, 15),
+                Secondary  = RGB(80, 45, 25),
+                AccentOff  = RGB(120, 70, 40),
+                Text       = RGB(255, 245, 230),
+                TextDim    = RGB(230, 190, 150),
+                Stroke     = RGB(230, 160, 80),
+                Accent     = RGB(255, 180, 80),
+                ToggleOn   = RGB(255, 180, 80),
+            },
+            Sound      = "rbxassetid://124502189759941",
+            Background = "rbxassetid://90056518364273",
+            Effect     = "Off",
+        },
+
+        VioletaV1 = {
+            Palette = {
+                Background = RGB(40, 15, 50),
+                Secondary  = RGB(70, 30, 90),
+                AccentOff  = RGB(110, 50, 140),
+                Text       = RGB(240, 220, 255),
+                TextDim    = RGB(200, 150, 220),
+                Stroke     = RGB(180, 120, 200),
+                Accent     = RGB(200, 100, 255),
+                ToggleOn   = RGB(200, 100, 255),
+            },
+            Sound      = "rbxassetid://115624890613221",
+            Background = "rbxassetid://112714301994517",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS ESPECIALES CON EFECTOS AUTOMÁTICOS
+        --// ════════════════════════════════════════════════════════════════
+
+        CatV1 = {
+            Palette = {
+                Background = RGB(245, 235, 240),
+                Secondary  = RGB(230, 210, 225),
+                AccentOff  = RGB(210, 180, 200),
+                Text       = RGB(40, 25, 35),
+                TextDim    = RGB(120, 90, 110),
+                Stroke     = RGB(180, 140, 160),
+                Accent     = RGB(0, 0, 0),
+                ToggleOn   = RGB(255, 100, 150),
+            },
+            Sound      = "rbxassetid://133371725828981",
+            Background = "rbxassetid://135950962141755",
+            Effect     = "CatRainbow",
+        },
+
+        LightV1 = {
+            Palette = {
+                Background = RGB(250, 250, 252),
+                Secondary  = RGB(235, 235, 240),
+                AccentOff  = RGB(210, 210, 220),
+                Text       = RGB(40, 45, 55),
+                TextDim    = RGB(130, 135, 150),
+                Stroke     = RGB(180, 185, 200),
+                Accent     = RGB(200, 210, 230),
+                ToggleOn   = RGB(100, 150, 220),
+            },
+            Sound      = "rbxassetid://99071431420752",
+            Background = "rbxassetid://85339946380507",
+            Effect     = "Off",
+        },
+
+        ErisV1 = {
+            Palette = {
+                Background = RGB(20, 10, 15),
+                Secondary  = RGB(40, 15, 25),
+                AccentOff  = RGB(60, 20, 40),
+                Text       = RGB(255, 200, 200),
+                TextDim    = RGB(180, 120, 130),
+                Stroke     = RGB(200, 80, 100),
+                Accent     = RGB(255, 80, 100),
+                ToggleOn   = RGB(255, 100, 120),
+            },
+            Sound      = "rbxassetid://137965684634919",
+            Background = "rbxassetid://134043807878571",
+            Effect     = "ErisRainbow",
+        },
+
+        ShylfieV1 = {
+            Palette = {
+                Background = RGB(35, 40, 28),
+                Secondary  = RGB(58, 65, 42),
+                AccentOff  = RGB(85, 90, 58),
+                Text       = RGB(250, 245, 230),
+                TextDim    = RGB(200, 190, 155),
+                Stroke     = RGB(180, 165, 115),
+                Accent     = RGB(230, 195, 130),
+                ToggleOn   = RGB(255, 215, 145),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://80301013485061",
+            Effect     = "ShylfieRainbow",
+        },
+
+        SukunaV1 = {
+            Palette = {
+                Background = RGB(14, 14, 14),
+                Secondary  = RGB(28, 28, 30),
+                AccentOff  = RGB(48, 48, 50),
+                Text       = RGB(235, 235, 235),
+                TextDim    = RGB(160, 160, 160),
+                Stroke     = RGB(180, 25, 30),
+                Accent     = RGB(200, 20, 25),
+                ToggleOn   = RGB(220, 45, 50),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://85949954769240",
+            Effect     = "SukunaRainbow",
+        },
+
+        SukunaV2 = {
+            Palette = {
+                Background = RGB(235, 232, 228),  -- Blanco roto (fondo del manga)
+                Secondary  = RGB(210, 205, 200),  -- Gris claro (paneles)
+                AccentOff  = RGB(170, 165, 160),  -- Gris medio
+                Text       = RGB(10,  10,  12),   -- Negro puro (trazos manga)
+                TextDim    = RGB(80,  75,  75),   -- Gris oscuro
+                Stroke     = RGB(190, 20,  25),   -- Rojo Sukuna (marcas)
+                Accent     = RGB(200, 18,  22),   -- Rojo intenso
+                ToggleOn   = RGB(215, 40,  45),   -- Rojo encendido
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://126033502222804",
+            Effect     = "SukunaRainbow",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// SERIE V (TEMAS ARTÍSTICOS)
+        --// ════════════════════════════════════════════════════════════════
+
+        V1 = {
+            Palette = {
+                Background = RGB(232, 232, 232),
+                Secondary  = RGB(208, 208, 208),
+                AccentOff  = RGB(180, 180, 180),
+                Text       = RGB(20, 20, 20),
+                TextDim    = RGB(95, 95, 95),
+                Stroke     = RGB(140, 140, 140),
+                Accent     = RGB(35, 35, 35),
+                ToggleOn   = RGB(60, 60, 60),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://85300188078480",
+            Effect     = "Off",
+        },
+
+        V2 = {
+            Palette = {
+                Background = RGB(10, 10, 14),
+                Secondary  = RGB(22, 22, 28),
+                AccentOff  = RGB(42, 42, 50),
+                Text       = RGB(235, 235, 240),
+                TextDim    = RGB(150, 150, 160),
+                Stroke     = RGB(180, 40, 50),
+                Accent     = RGB(200, 50, 60),
+                ToggleOn   = RGB(220, 70, 80),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://73784070707058",
+            Effect     = "Off",
+        },
+
+        V3 = {
+            Palette = {
+                Background = RGB(8, 8, 8),
+                Secondary  = RGB(24, 24, 24),
+                AccentOff  = RGB(48, 48, 48),
+                Text       = RGB(245, 245, 245),
+                TextDim    = RGB(170, 170, 170),
+                Stroke     = RGB(205, 205, 205),
+                Accent     = RGB(255, 255, 255),
+                ToggleOn   = RGB(230, 230, 230),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://75154906255157",
+            Effect     = "Off",
+        },
+
+        V4 = {
+            Palette = {
+                Background = RGB(5, 5, 5),
+                Secondary  = RGB(16, 16, 16),
+                AccentOff  = RGB(30, 30, 30),
+                Text       = RGB(210, 210, 210),
+                TextDim    = RGB(110, 110, 110),
+                Stroke     = RGB(65, 65, 65),
+                Accent     = RGB(95, 95, 95),
+                ToggleOn   = RGB(150, 150, 150),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://135645850605905",
+            Effect     = "Off",
+        },
+
+        V5 = {
+            Palette = {
+                Background = RGB(18, 18, 18),
+                Secondary  = RGB(36, 36, 36),
+                AccentOff  = RGB(56, 56, 56),
+                Text       = RGB(240, 240, 240),
+                TextDim    = RGB(160, 160, 160),
+                Stroke     = RGB(200, 200, 200),
+                Accent     = RGB(220, 220, 220),
+                ToggleOn   = RGB(235, 235, 235),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://132161944582308",
+            Effect     = "Off",
+        },
+
+        V6 = {
+            Palette = {
+                Background = RGB(28, 25, 20),
+                Secondary  = RGB(50, 45, 38),
+                AccentOff  = RGB(75, 68, 55),
+                Text       = RGB(240, 235, 220),
+                TextDim    = RGB(190, 180, 160),
+                Stroke     = RGB(160, 150, 130),
+                Accent     = RGB(210, 195, 160),
+                ToggleOn   = RGB(225, 205, 160),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://99625131409582",
+            Effect     = "Off",
+        },
+
+        V9 = {
+            Palette = {
+                Background = RGB(30, 30, 30),
+                Secondary  = RGB(50, 50, 50),
+                AccentOff  = RGB(75, 75, 75),
+                Text       = RGB(245, 245, 245),
+                TextDim    = RGB(175, 175, 175),
+                Stroke     = RGB(150, 150, 150),
+                Accent     = RGB(230, 230, 230),
+                ToggleOn   = RGB(255, 255, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://99554561815921",
+            Effect     = "Off",
+        },
+
+        V10 = {
+            Palette = {
+                Background = RGB(18, 10, 25),
+                Secondary  = RGB(35, 18, 50),
+                AccentOff  = RGB(60, 30, 85),
+                Text       = RGB(240, 225, 255),
+                TextDim    = RGB(190, 160, 220),
+                Stroke     = RGB(170, 90, 220),
+                Accent     = RGB(190, 100, 255),
+                ToggleOn   = RGB(210, 130, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://122520620665113",
+            Effect     = "Off",
+        },
+
+        V11 = {
+            Palette = {
+                Background = RGB(20, 10, 12),
+                Secondary  = RGB(38, 20, 24),
+                AccentOff  = RGB(62, 36, 40),
+                Text       = RGB(245, 225, 225),
+                TextDim    = RGB(200, 160, 165),
+                Stroke     = RGB(210, 160, 170),
+                Accent     = RGB(220, 150, 160),
+                ToggleOn   = RGB(230, 170, 180),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://93259710745008",
+            Effect     = "Off",
+        },
+
+        V14 = {
+            Palette = {
+                Background = RGB(240, 240, 240),
+                Secondary  = RGB(210, 210, 210),
+                AccentOff  = RGB(180, 180, 180),
+                Text       = RGB(10,  10,  12),
+                TextDim    = RGB(80,  80,  85),
+                Stroke     = RGB(130, 130, 135),
+                Accent     = RGB(20,  20,  22),
+                ToggleOn   = RGB(50,  50,  55),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://93805577153601",
+            Effect     = "Off",
+        },
+
+        --// V15: Manga tinta negra — monocromático oscuro, estilo crudo japonés
+        V15 = {
+            Palette = {
+                Background = RGB(10,  9,   9),
+                Secondary  = RGB(22,  20,  20),
+                AccentOff  = RGB(48,  44,  44),
+                Text       = RGB(232, 228, 224),
+                TextDim    = RGB(148, 142, 138),
+                Stroke     = RGB(180, 175, 170),
+                Accent     = RGB(238, 234, 230),
+                ToggleOn   = RGB(255, 250, 245),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://131213507661704",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS V16–V23 — Galería monocromática / manga oscuro
+        --// ════════════════════════════════════════════════════════════════
+
+        --// V16: Figura distorsionada, álbum oscuro, calor sutil
+        V16 = {
+            Palette = {
+                Background = RGB(14,  12,  10),
+                Secondary  = RGB(28,  24,  20),
+                AccentOff  = RGB(56,  50,  42),
+                Text       = RGB(245, 240, 232),
+                TextDim    = RGB(168, 158, 142),
+                Stroke     = RGB(192, 180, 162),
+                Accent     = RGB(238, 228, 210),
+                ToggleOn   = RGB(255, 245, 225),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://131569495445235",
+            Effect     = "Off",
+        },
+
+        --// V17: Figura pálida etérea, blanco difuso, casi fantasmal
+        V17 = {
+            Palette = {
+                Background = RGB(14,  12,  16),
+                Secondary  = RGB(28,  25,  32),
+                AccentOff  = RGB(56,  50,  64),
+                Text       = RGB(240, 238, 250),
+                TextDim    = RGB(170, 162, 188),
+                Stroke     = RGB(195, 185, 215),
+                Accent     = RGB(222, 212, 245),
+                ToggleOn   = RGB(238, 228, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://75269206901456",
+            Effect     = "Off",
+        },
+
+        --// V18: Figura oscura con marca estrella blanca, manga B&W
+        V18 = {
+            Palette = {
+                Background = RGB(8,   8,   10),
+                Secondary  = RGB(20,  18,  22),
+                AccentOff  = RGB(45,  42,  50),
+                Text       = RGB(235, 232, 242),
+                TextDim    = RGB(148, 142, 158),
+                Stroke     = RGB(178, 170, 190),
+                Accent     = RGB(225, 218, 240),
+                ToggleOn   = RGB(248, 242, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://102616943205946",
+            Effect     = "Off",
+        },
+
+        --// V19: Arte manga, cabello blanco largo, sketch detallado
+        V19 = {
+            Palette = {
+                Background = RGB(16,  14,  12),
+                Secondary  = RGB(32,  28,  24),
+                AccentOff  = RGB(58,  52,  44),
+                Text       = RGB(245, 240, 230),
+                TextDim    = RGB(175, 165, 148),
+                Stroke     = RGB(200, 192, 172),
+                Accent     = RGB(235, 228, 208),
+                ToggleOn   = RGB(252, 245, 225),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://81176797774975",
+            Effect     = "Off",
+        },
+
+        --// V20: Persona gótica oscura, casi negro total
+        V20 = {
+            Palette = {
+                Background = RGB(8,   6,   8),
+                Secondary  = RGB(18,  14,  18),
+                AccentOff  = RGB(40,  34,  40),
+                Text       = RGB(228, 220, 228),
+                TextDim    = RGB(138, 128, 138),
+                Stroke     = RGB(165, 155, 168),
+                Accent     = RGB(210, 200, 215),
+                ToggleOn   = RGB(238, 228, 242),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://89588755000079",
+            Effect     = "Off",
+        },
+
+        --// V21: Chica gótica con tatuajes, oscuro con leve cálido
+        V21 = {
+            Palette = {
+                Background = RGB(12,  10,  12),
+                Secondary  = RGB(26,  22,  26),
+                AccentOff  = RGB(52,  45,  52),
+                Text       = RGB(238, 228, 236),
+                TextDim    = RGB(155, 142, 153),
+                Stroke     = RGB(178, 162, 175),
+                Accent     = RGB(218, 200, 215),
+                ToggleOn   = RGB(240, 225, 238),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://126442099266569",
+            Effect     = "Off",
+        },
+
+        --// V22: Figura plateada/blanca, etérea, monocromático puro
+        V22 = {
+            Palette = {
+                Background = RGB(10,  10,  12),
+                Secondary  = RGB(22,  22,  26),
+                AccentOff  = RGB(50,  50,  56),
+                Text       = RGB(248, 248, 250),
+                TextDim    = RGB(175, 175, 182),
+                Stroke     = RGB(205, 205, 212),
+                Accent     = RGB(235, 235, 242),
+                ToggleOn   = RGB(255, 255, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://115500432857631",
+            Effect     = "Off",
+        },
+
+        --// V23: Figura encapuchada, fondo muy oscuro, brillo azul frío
+        V23 = {
+            Palette = {
+                Background = RGB(6,   8,   14),
+                Secondary  = RGB(14,  18,  28),
+                AccentOff  = RGB(34,  42,  62),
+                Text       = RGB(222, 228, 248),
+                TextDim    = RGB(135, 148, 185),
+                Stroke     = RGB(158, 175, 218),
+                Accent     = RGB(185, 208, 250),
+                ToggleOn   = RGB(210, 228, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://117840063578045",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS CAT V2 / V3 — Gato, alto contraste
+        --// ════════════════════════════════════════════════════════════════
+
+        --// CatV2: Gato negro sobre fondo BLANCO, contraste máximo
+        CatV2 = {
+            Palette = {
+                Background = RGB(248, 248, 248),
+                Secondary  = RGB(222, 222, 222),
+                AccentOff  = RGB(182, 182, 182),
+                Text       = RGB(8,   8,   8),
+                TextDim    = RGB(72,  72,  72),
+                Stroke     = RGB(108, 108, 108),
+                Accent     = RGB(10,  10,  10),
+                ToggleOn   = RGB(30,  30,  30),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://87113860127671",
+            Effect     = "Off",
+        },
+
+        --// CatV3: Primer plano de ojos felinos, negro casi total
+        CatV3 = {
+            Palette = {
+                Background = RGB(5,   5,   5),
+                Secondary  = RGB(12,  12,  12),
+                AccentOff  = RGB(32,  32,  32),
+                Text       = RGB(238, 238, 238),
+                TextDim    = RGB(148, 148, 148),
+                Stroke     = RGB(185, 185, 185),
+                Accent     = RGB(228, 228, 228),
+                ToggleOn   = RGB(255, 255, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://104651627579017",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// NullX — Oscuro dramático con acento rojo
+        --// ════════════════════════════════════════════════════════════════
+
+        NullX = {
+            Palette = {
+                Background = RGB(8,   6,   6),
+                Secondary  = RGB(22,  12,  12),
+                AccentOff  = RGB(48,  22,  22),
+                Text       = RGB(240, 225, 225),
+                TextDim    = RGB(160, 118, 118),
+                Stroke     = RGB(180, 58,  58),
+                Accent     = RGB(215, 42,  42),
+                ToggleOn   = RGB(235, 65,  65),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://107548900221863",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS ROSA V4-V7
+        --// ════════════════════════════════════════════════════════════════
+
+        --// PinkV4: Anime girl rosa vívido, fondo oscuro profundo
+        PinkV4 = {
+            Palette = {
+                Background = RGB(30, 10, 20),
+                Secondary  = RGB(60, 18, 40),
+                AccentOff  = RGB(105, 35, 75),
+                Text       = RGB(255, 238, 248),
+                TextDim    = RGB(235, 172, 210),
+                Stroke     = RGB(255, 120, 185),
+                Accent     = RGB(255, 85, 165),
+                ToggleOn   = RGB(255, 65, 148),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://139540854328209",
+            Effect     = "Off",
+        },
+
+        --// PinkV5: Hello Kitty — rosa medio, pastel suave
+        PinkV5 = {
+            Palette = {
+                Background = RGB(238, 195, 215),
+                Secondary  = RGB(252, 215, 232),
+                AccentOff  = RGB(228, 178, 205),
+                Text       = RGB(75, 18, 48),
+                TextDim    = RGB(145, 65, 105),
+                Stroke     = RGB(218, 112, 165),
+                Accent     = RGB(245, 70, 145),
+                ToggleOn   = RGB(255, 50, 128),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://107807521954440",
+            Effect     = "Off",
+        },
+
+        --// PinkV6: My Melody — rosa-crema, muy suave
+        PinkV6 = {
+            Palette = {
+                Background = RGB(245, 210, 228),
+                Secondary  = RGB(255, 228, 240),
+                AccentOff  = RGB(235, 188, 215),
+                Text       = RGB(68, 16, 42),
+                TextDim    = RGB(138, 58, 98),
+                Stroke     = RGB(215, 105, 162),
+                Accent     = RGB(240, 65, 145),
+                ToggleOn   = RGB(255, 45, 128),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://116759169162021",
+            Effect     = "Off",
+        },
+
+        --// PinkV7: Patas rosas — pastel muy claro, tierno
+        PinkV7 = {
+            Palette = {
+                Background = RGB(252, 238, 245),
+                Secondary  = RGB(248, 222, 236),
+                AccentOff  = RGB(238, 198, 220),
+                Text       = RGB(78, 28, 55),
+                TextDim    = RGB(158, 92, 132),
+                Stroke     = RGB(215, 148, 185),
+                Accent     = RGB(248, 105, 168),
+                ToggleOn   = RGB(255, 82, 152),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://90829879004160",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// MAKI V1 — Especial de personaje
+        --// ════════════════════════════════════════════════════════════════
+
+        --// MakiV1: Personaje con anteojos, oscuro con tono azul-gris frío
+        MakiV1 = {
+            Palette = {
+                Background = RGB(8, 9, 14),
+                Secondary  = RGB(18, 20, 30),
+                AccentOff  = RGB(40, 44, 65),
+                Text       = RGB(232, 234, 245),
+                TextDim    = RGB(145, 150, 178),
+                Stroke     = RGB(178, 182, 215),
+                Accent     = RGB(218, 222, 248),
+                ToggleOn   = RGB(242, 245, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://121674605627744",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// SERIE V25–V40 — Galería manga / oscuro avanzado
+        --// ════════════════════════════════════════════════════════════════
+
+        --// V25: Chico musculoso manga, oscuro dramático
+        V25 = {
+            Palette = {
+                Background = RGB(10, 9, 11),
+                Secondary  = RGB(22, 20, 24),
+                AccentOff  = RGB(48, 44, 52),
+                Text       = RGB(238, 235, 242),
+                TextDim    = RGB(152, 146, 162),
+                Stroke     = RGB(192, 185, 202),
+                Accent     = RGB(235, 230, 245),
+                ToggleOn   = RGB(255, 250, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://131942578565248",
+            Effect     = "Off",
+        },
+
+        --// V26: Manga masculino, cabello salvaje, alto contraste oscuro
+        V26 = {
+            Palette = {
+                Background = RGB(8, 8, 10),
+                Secondary  = RGB(18, 18, 22),
+                AccentOff  = RGB(42, 40, 50),
+                Text       = RGB(240, 238, 248),
+                TextDim    = RGB(155, 150, 168),
+                Stroke     = RGB(192, 186, 208),
+                Accent     = RGB(235, 230, 250),
+                ToggleOn   = RGB(255, 250, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://127292488345933",
+            Effect     = "Off",
+        },
+
+        --// V27: Chica manga ocultando rostro, drama oscuro
+        V27 = {
+            Palette = {
+                Background = RGB(9, 8, 11),
+                Secondary  = RGB(20, 18, 24),
+                AccentOff  = RGB(44, 40, 52),
+                Text       = RGB(235, 230, 242),
+                TextDim    = RGB(148, 140, 160),
+                Stroke     = RGB(182, 172, 198),
+                Accent     = RGB(228, 218, 245),
+                ToggleOn   = RGB(248, 240, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://120634427768887",
+            Effect     = "Off",
+        },
+
+        --// V29: Sketch manga fondo claro, pelo blanco-rubio, B&W clásico
+        V29 = {
+            Palette = {
+                Background = RGB(242, 242, 242),
+                Secondary  = RGB(218, 218, 218),
+                AccentOff  = RGB(188, 188, 188),
+                Text       = RGB(10, 10, 12),
+                TextDim    = RGB(72, 72, 78),
+                Stroke     = RGB(122, 122, 130),
+                Accent     = RGB(15, 15, 20),
+                ToggleOn   = RGB(45, 45, 55),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://119677666450012",
+            Effect     = "Off",
+        },
+
+        --// V30: Chico manga oscuro, pelo largo revuelto, muy moody
+        V30 = {
+            Palette = {
+                Background = RGB(8, 8, 10),
+                Secondary  = RGB(18, 18, 22),
+                AccentOff  = RGB(40, 38, 46),
+                Text       = RGB(232, 230, 238),
+                TextDim    = RGB(145, 140, 155),
+                Stroke     = RGB(180, 174, 192),
+                Accent     = RGB(225, 220, 238),
+                ToggleOn   = RGB(248, 244, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://133915003145953",
+            Effect     = "Off",
+        },
+
+        --// V31: Chica oscura con lazo rosa/fucsia, cicatrices, romántico dark
+        V31 = {
+            Palette = {
+                Background = RGB(10, 7, 12),
+                Secondary  = RGB(22, 15, 28),
+                AccentOff  = RGB(50, 32, 60),
+                Text       = RGB(238, 225, 245),
+                TextDim    = RGB(158, 128, 172),
+                Stroke     = RGB(198, 138, 185),
+                Accent     = RGB(228, 130, 195),
+                ToggleOn   = RGB(245, 150, 215),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://135394794311972",
+            Effect     = "Off",
+        },
+
+        --// V32: Primer plano manga dramático con espada, B&W puro máximo contraste
+        V32 = {
+            Palette = {
+                Background = RGB(5, 5, 6),
+                Secondary  = RGB(14, 14, 16),
+                AccentOff  = RGB(35, 35, 38),
+                Text       = RGB(242, 242, 245),
+                TextDim    = RGB(158, 158, 165),
+                Stroke     = RGB(200, 200, 208),
+                Accent     = RGB(242, 242, 248),
+                ToggleOn   = RGB(255, 255, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://124870134970223",
+            Effect     = "Off",
+        },
+
+        --// V34: Anime con destellos azul-blanco etéreos, oscuro con brillo
+        V34 = {
+            Palette = {
+                Background = RGB(6, 7, 15),
+                Secondary  = RGB(14, 16, 32),
+                AccentOff  = RGB(32, 36, 70),
+                Text       = RGB(228, 232, 252),
+                TextDim    = RGB(142, 150, 200),
+                Stroke     = RGB(168, 178, 228),
+                Accent     = RGB(205, 215, 252),
+                ToggleOn   = RGB(232, 240, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://79995762243246",
+            Effect     = "Off",
+        },
+
+        --// V35: Collage manga oscuro, múltiples figuras superpuestas, muy denso
+        V35 = {
+            Palette = {
+                Background = RGB(6, 6, 6),
+                Secondary  = RGB(15, 15, 15),
+                AccentOff  = RGB(38, 38, 38),
+                Text       = RGB(240, 240, 240),
+                TextDim    = RGB(155, 155, 155),
+                Stroke     = RGB(195, 195, 195),
+                Accent     = RGB(235, 235, 235),
+                ToggleOn   = RGB(255, 255, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://116667288808985",
+            Effect     = "Off",
+        },
+
+        --// V36: Chica oscura pelo negro largo, lazo, manga cute-dark
+        V36 = {
+            Palette = {
+                Background = RGB(9, 8, 10),
+                Secondary  = RGB(20, 18, 22),
+                AccentOff  = RGB(44, 40, 48),
+                Text       = RGB(235, 230, 238),
+                TextDim    = RGB(148, 140, 155),
+                Stroke     = RGB(182, 172, 192),
+                Accent     = RGB(228, 218, 235),
+                ToggleOn   = RGB(250, 242, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://107213243989556",
+            Effect     = "Off",
+        },
+
+        --// V37: Dragón/criatura oscura en B&W, fondo casi negro total
+        V37 = {
+            Palette = {
+                Background = RGB(6, 6, 8),
+                Secondary  = RGB(14, 14, 17),
+                AccentOff  = RGB(34, 32, 38),
+                Text       = RGB(235, 232, 240),
+                TextDim    = RGB(148, 144, 156),
+                Stroke     = RGB(185, 180, 198),
+                Accent     = RGB(228, 224, 240),
+                ToggleOn   = RGB(252, 248, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://90979425933536",
+            Effect     = "Off",
+        },
+
+        --// V38: Agujero negro espacial, cósmico oscuro con acento azul-blanco
+        V38 = {
+            Palette = {
+                Background = RGB(3, 3, 8),
+                Secondary  = RGB(8, 8, 18),
+                AccentOff  = RGB(20, 22, 45),
+                Text       = RGB(222, 228, 252),
+                TextDim    = RGB(130, 138, 185),
+                Stroke     = RGB(155, 168, 220),
+                Accent     = RGB(188, 205, 252),
+                ToggleOn   = RGB(215, 232, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://135766290789184",
+            Effect     = "Off",
+        },
+
+        --// V39: Estilo L de Death Note, manga dark dramático
+        V39 = {
+            Palette = {
+                Background = RGB(8, 8, 9),
+                Secondary  = RGB(17, 17, 20),
+                AccentOff  = RGB(40, 38, 45),
+                Text       = RGB(235, 232, 240),
+                TextDim    = RGB(148, 144, 158),
+                Stroke     = RGB(185, 178, 198),
+                Accent     = RGB(228, 222, 242),
+                ToggleOn   = RGB(250, 245, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://138327080532983",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS CAT V4-V6
+        --// ════════════════════════════════════════════════════════════════
+
+        --// CatV4: Gato en galaxia neon morado/violeta oscuro
+        CatV4 = {
+            Palette = {
+                Background = RGB(6, 4, 18),
+                Secondary  = RGB(14, 10, 38),
+                AccentOff  = RGB(35, 24, 88),
+                Text       = RGB(228, 215, 255),
+                TextDim    = RGB(158, 128, 222),
+                Stroke     = RGB(172, 108, 248),
+                Accent     = RGB(198, 95, 255),
+                ToggleOn   = RGB(218, 120, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://99263854912782",
+            Effect     = "Off",
+        },
+
+        --// CatV5: Gato blanco en espiral teal/cian mágico
+        CatV5 = {
+            Palette = {
+                Background = RGB(4, 16, 20),
+                Secondary  = RGB(10, 32, 40),
+                AccentOff  = RGB(24, 70, 85),
+                Text       = RGB(218, 248, 255),
+                TextDim    = RGB(128, 208, 228),
+                Stroke     = RGB(65, 205, 235),
+                Accent     = RGB(42, 222, 252),
+                ToggleOn   = RGB(20, 238, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://97229184346930",
+            Effect     = "Off",
+        },
+
+        --// V40: Árbol sakura nocturno, azul oscuro con acento rosa-lila
+        V40 = {
+            Palette = {
+                Background = RGB(6, 9, 20),
+                Secondary  = RGB(14, 20, 42),
+                AccentOff  = RGB(32, 45, 88),
+                Text       = RGB(225, 230, 252),
+                TextDim    = RGB(142, 155, 215),
+                Stroke     = RGB(172, 185, 238),
+                Accent     = RGB(205, 175, 238),
+                ToggleOn   = RGB(222, 168, 245),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://130113830047808",
+            Effect     = "Off",
+        },
+
+
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS V42-V52 — MANGA MONOCROMO Y ROJO
+        --// Paletas ajustadas a las referencias visuales suministradas.
+        --// ════════════════════════════════════════════════════════════════
+
+        --// V42: Manga B&W de alto contraste, negro tinta y blanco frío
+        V42 = {
+            Palette = {
+                Background = RGB(7, 7, 9),
+                Secondary  = RGB(17, 17, 21),
+                AccentOff  = RGB(42, 42, 50),
+                Text       = RGB(244, 244, 248),
+                TextDim    = RGB(162, 162, 174),
+                Stroke     = RGB(202, 202, 214),
+                Accent     = RGB(238, 238, 246),
+                ToggleOn   = RGB(255, 255, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://110302930879661",
+            Effect     = "Off",
+        },
+
+        --// V43: Guerrero de pelo blanco, escala plata sobre gris profundo
+        V43 = {
+            Palette = {
+                Background = RGB(12, 12, 14),
+                Secondary  = RGB(27, 27, 31),
+                AccentOff  = RGB(58, 58, 66),
+                Text       = RGB(242, 242, 246),
+                TextDim    = RGB(174, 174, 184),
+                Stroke     = RGB(205, 205, 216),
+                Accent     = RGB(226, 226, 238),
+                ToggleOn   = RGB(248, 248, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://130415032243089",
+            Effect     = "Off",
+        },
+
+        --// V44: Retrato manga claro, grafito frío y contraste suave
+        V44 = {
+            Palette = {
+                Background = RGB(226, 228, 232),
+                Secondary  = RGB(205, 208, 214),
+                AccentOff  = RGB(176, 181, 190),
+                Text       = RGB(20, 22, 27),
+                TextDim    = RGB(84, 90, 102),
+                Stroke     = RGB(126, 133, 148),
+                Accent     = RGB(42, 48, 60),
+                ToggleOn   = RGB(70, 82, 105),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://71738470618809",
+            Effect     = "Off",
+        },
+
+        --// V45: Primer plano manga en gris cálido, interfaz clara equilibrada
+        V45 = {
+            Palette = {
+                Background = RGB(238, 236, 234),
+                Secondary  = RGB(218, 215, 212),
+                AccentOff  = RGB(192, 188, 184),
+                Text       = RGB(25, 23, 24),
+                TextDim    = RGB(92, 84, 88),
+                Stroke     = RGB(142, 134, 140),
+                Accent     = RGB(48, 42, 46),
+                ToggleOn   = RGB(76, 66, 72),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://106655833995220",
+            Effect     = "Off",
+        },
+
+        --// V46: Figura encapuchada, negro absoluto con acento acero pálido
+        V46 = {
+            Palette = {
+                Background = RGB(5, 5, 7),
+                Secondary  = RGB(13, 13, 17),
+                AccentOff  = RGB(31, 32, 39),
+                Text       = RGB(231, 234, 242),
+                TextDim    = RGB(140, 146, 160),
+                Stroke     = RGB(173, 181, 198),
+                Accent     = RGB(214, 222, 240),
+                ToggleOn   = RGB(246, 250, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://112622477341084",
+            Effect     = "Off",
+        },
+
+        --// V47: Retrato dark con brillo vino-púrpura muy sutil
+        V47 = {
+            Palette = {
+                Background = RGB(11, 6, 10),
+                Secondary  = RGB(25, 13, 22),
+                AccentOff  = RGB(53, 28, 47),
+                Text       = RGB(244, 235, 242),
+                TextDim    = RGB(174, 138, 165),
+                Stroke     = RGB(205, 125, 174),
+                Accent     = RGB(224, 100, 160),
+                ToggleOn   = RGB(243, 122, 183),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://100981216660830",
+            Effect     = "Off",
+        },
+
+        --// V48: Perfil manga en sombra, monocromo frío y contraste dramático
+        V48 = {
+            Palette = {
+                Background = RGB(6, 6, 8),
+                Secondary  = RGB(15, 15, 19),
+                AccentOff  = RGB(37, 37, 45),
+                Text       = RGB(239, 240, 246),
+                TextDim    = RGB(153, 155, 170),
+                Stroke     = RGB(190, 193, 208),
+                Accent     = RGB(226, 230, 244),
+                ToggleOn   = RGB(252, 254, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://76481769498506",
+            Effect     = "Off",
+        },
+
+        --// V49: Espadachín B&W, carbón profundo y blancos definidos
+        V49 = {
+            Palette = {
+                Background = RGB(8, 8, 10),
+                Secondary  = RGB(19, 19, 23),
+                AccentOff  = RGB(45, 45, 53),
+                Text       = RGB(243, 243, 247),
+                TextDim    = RGB(164, 164, 176),
+                Stroke     = RGB(202, 202, 214),
+                Accent     = RGB(235, 235, 244),
+                ToggleOn   = RGB(255, 255, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://78344101463081",
+            Effect     = "Off",
+        },
+
+        --// V50: Guerrero manga de fondo blanco, plata y grafito limpio
+        V50 = {
+            Palette = {
+                Background = RGB(244, 244, 246),
+                Secondary  = RGB(224, 225, 229),
+                AccentOff  = RGB(196, 198, 205),
+                Text       = RGB(22, 23, 28),
+                TextDim    = RGB(87, 91, 103),
+                Stroke     = RGB(132, 137, 151),
+                Accent     = RGB(46, 50, 60),
+                ToggleOn   = RGB(72, 80, 98),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://125474444265451",
+            Effect     = "Off",
+        },
+
+        --// V51: Anatomía manga rojo-blanco, carmesí intenso sobre negro vino
+        V51 = {
+            Palette = {
+                Background = RGB(28, 6, 9),
+                Secondary  = RGB(57, 13, 19),
+                AccentOff  = RGB(104, 28, 38),
+                Text       = RGB(255, 238, 238),
+                TextDim    = RGB(220, 157, 163),
+                Stroke     = RGB(235, 94, 106),
+                Accent     = RGB(255, 82, 96),
+                ToggleOn   = RGB(255, 112, 122),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://133049050145861",
+            Effect     = "Off",
+        },
+
+        --// V52: Figura de pelo blanco sobre rojo oscuro, marfil y borgoña
+        V52 = {
+            Palette = {
+                Background = RGB(24, 7, 9),
+                Secondary  = RGB(49, 15, 18),
+                AccentOff  = RGB(90, 29, 33),
+                Text       = RGB(250, 239, 236),
+                TextDim    = RGB(212, 164, 157),
+                Stroke     = RGB(228, 109, 100),
+                Accent     = RGB(245, 132, 118),
+                ToggleOn   = RGB(255, 159, 139),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://127725585032479",
+            Effect     = "Off",
+        },
+
+        --// V53: Rostro fantasmal con estática digital blanca sobre negro
+        V53 = {
+            Palette = {
+                Background = RGB(8, 8, 10),
+                Secondary  = RGB(18, 18, 22),
+                AccentOff  = RGB(45, 45, 52),
+                Text       = RGB(240, 240, 245),
+                TextDim    = RGB(150, 150, 158),
+                Stroke     = RGB(190, 190, 200),
+                Accent     = RGB(225, 225, 232),
+                ToggleOn   = RGB(245, 245, 250),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://130269395866384",
+            Effect     = "Off",
+        },
+
+        --// V54: Figura encapuchada con sonrisa/calavera brillante, negro casi total
+        V54 = {
+            Palette = {
+                Background = RGB(6, 6, 7),
+                Secondary  = RGB(14, 14, 16),
+                AccentOff  = RGB(38, 38, 42),
+                Text       = RGB(238, 238, 240),
+                TextDim    = RGB(140, 140, 145),
+                Stroke     = RGB(200, 200, 205),
+                Accent     = RGB(230, 230, 235),
+                ToggleOn   = RGB(250, 250, 252),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://123115216802325",
+            Effect     = "Off",
+        },
+
+        --// V56: Rostro con pintura tipo diamante y ojo brillante, negro
+        V56 = {
+            Palette = {
+                Background = RGB(9, 9, 11),
+                Secondary  = RGB(19, 19, 23),
+                AccentOff  = RGB(48, 48, 55),
+                Text       = RGB(242, 242, 246),
+                TextDim    = RGB(155, 155, 163),
+                Stroke     = RGB(210, 210, 218),
+                Accent     = RGB(235, 235, 240),
+                ToggleOn   = RGB(250, 250, 253),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://95864830439356",
+            Effect     = "Off",
+        },
+
+        --// V57: Figura encapuchada con corona de espinas, rojo profundo
+        V57 = {
+            Palette = {
+                Background = RGB(26, 6, 8),
+                Secondary  = RGB(52, 13, 16),
+                AccentOff  = RGB(95, 26, 30),
+                Text       = RGB(250, 235, 233),
+                TextDim    = RGB(205, 150, 148),
+                Stroke     = RGB(220, 90, 88),
+                Accent     = RGB(235, 110, 105),
+                ToggleOn   = RGB(250, 140, 132),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://89099383444903",
+            Effect     = "Off",
+        },
+
+        --// V58: Figura pálida etérea con halo de pelo gris, escala de grises
+        V58 = {
+            Palette = {
+                Background = RGB(20, 20, 22),
+                Secondary  = RGB(38, 38, 42),
+                AccentOff  = RGB(72, 72, 78),
+                Text       = RGB(245, 245, 248),
+                TextDim    = RGB(175, 175, 182),
+                Stroke     = RGB(200, 200, 208),
+                Accent     = RGB(220, 220, 228),
+                ToggleOn   = RGB(240, 240, 246),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://71141610352596",
+            Effect     = "Off",
+        },
+
+        --// V59: Figura con sombrero, negro casi total con estrella blanca
+        V59 = {
+            Palette = {
+                Background = RGB(5, 5, 6),
+                Secondary  = RGB(12, 12, 14),
+                AccentOff  = RGB(32, 32, 36),
+                Text       = RGB(235, 235, 238),
+                TextDim    = RGB(130, 130, 136),
+                Stroke     = RGB(180, 180, 188),
+                Accent     = RGB(215, 215, 222),
+                ToggleOn   = RGB(240, 240, 245),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://124175139819346",
+            Effect     = "Off",
+        },
+
+        --// V60: Pelo blanco puntiagudo, escala de grises oscura
+        V60 = {
+            Palette = {
+                Background = RGB(12, 12, 14),
+                Secondary  = RGB(24, 24, 28),
+                AccentOff  = RGB(55, 55, 62),
+                Text       = RGB(244, 244, 248),
+                TextDim    = RGB(165, 165, 172),
+                Stroke     = RGB(205, 205, 212),
+                Accent     = RGB(230, 230, 236),
+                ToggleOn   = RGB(248, 248, 252),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://85471078944204",
+            Effect     = "Off",
+        },
+
+        --// V61: Remolino de humo blanco brillante sobre negro
+        V61 = {
+            Palette = {
+                Background = RGB(4, 4, 5),
+                Secondary  = RGB(10, 10, 12),
+                AccentOff  = RGB(30, 30, 34),
+                Text       = RGB(248, 248, 250),
+                TextDim    = RGB(150, 150, 156),
+                Stroke     = RGB(225, 225, 232),
+                Accent     = RGB(248, 248, 252),
+                ToggleOn   = RGB(255, 255, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://95540828180800",
+            Effect     = "Off",
+        },
+
+        --// V62: Figura vendada con textura grunge, gris oscuro
+        V62 = {
+            Palette = {
+                Background = RGB(14, 13, 12),
+                Secondary  = RGB(28, 26, 24),
+                AccentOff  = RGB(58, 54, 50),
+                Text       = RGB(235, 232, 228),
+                TextDim    = RGB(165, 160, 153),
+                Stroke     = RGB(190, 182, 172),
+                Accent     = RGB(215, 205, 192),
+                ToggleOn   = RGB(235, 225, 210),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://105938500215598",
+            Effect     = "Off",
+        },
+
+        --// V63: Chica de pelo oscuro y piel pálida, fondo oscuro
+        V63 = {
+            Palette = {
+                Background = RGB(11, 10, 12),
+                Secondary  = RGB(22, 20, 24),
+                AccentOff  = RGB(50, 47, 54),
+                Text       = RGB(244, 242, 246),
+                TextDim    = RGB(170, 166, 175),
+                Stroke     = RGB(200, 195, 208),
+                Accent     = RGB(225, 220, 232),
+                ToggleOn   = RGB(245, 240, 250),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://119711768933513",
+            Effect     = "Off",
+        },
+
+        --// V64: Carnet de identificación estilo Ken Kaneki, papel gris claro
+        V64 = {
+            Palette = {
+                Background = RGB(230, 230, 228),
+                Secondary  = RGB(210, 210, 207),
+                AccentOff  = RGB(180, 180, 176),
+                Text       = RGB(25, 25, 26),
+                TextDim    = RGB(95, 95, 92),
+                Stroke     = RGB(140, 140, 136),
+                Accent     = RGB(50, 50, 48),
+                ToggleOn   = RGB(75, 75, 72),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://83750838999506",
+            Effect     = "Off",
+        },
+
+        --// V65: Máscara abstracta texturizada blanco y negro, fantasmal
+        V65 = {
+            Palette = {
+                Background = RGB(16, 16, 18),
+                Secondary  = RGB(32, 32, 36),
+                AccentOff  = RGB(65, 65, 72),
+                Text       = RGB(244, 244, 248),
+                TextDim    = RGB(172, 172, 180),
+                Stroke     = RGB(205, 205, 213),
+                Accent     = RGB(228, 228, 235),
+                ToggleOn   = RGB(248, 248, 252),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://114721909567958",
+            Effect     = "Off",
+        },
+
+        --// V66: Chica de pelo blanco, rayas blanco y negro estilo manga
+        V66 = {
+            Palette = {
+                Background = RGB(9, 9, 10),
+                Secondary  = RGB(20, 20, 23),
+                AccentOff  = RGB(48, 48, 54),
+                Text       = RGB(243, 243, 246),
+                TextDim    = RGB(160, 160, 167),
+                Stroke     = RGB(200, 200, 208),
+                Accent     = RGB(232, 232, 238),
+                ToggleOn   = RGB(250, 250, 253),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://87771938664446",
+            Effect     = "Off",
+        },
+
+        --// V67: Personaje de vóley con camiseta roja, el único a color de esta tanda
+        V67 = {
+            Palette = {
+                Background = RGB(20, 5, 8),
+                Secondary  = RGB(45, 10, 16),
+                AccentOff  = RGB(85, 20, 28),
+                Text       = RGB(255, 240, 240),
+                TextDim    = RGB(220, 150, 155),
+                Stroke     = RGB(235, 70, 80),
+                Accent     = RGB(255, 60, 75),
+                ToggleOn   = RGB(255, 100, 110),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://73986769126609",
+            Effect     = "Off",
+        },
+
+        --// V68: Misma imagen/paleta que V52, subida con un asset id distinto
+        V68 = {
+            Palette = {
+                Background = RGB(24, 7, 9),
+                Secondary  = RGB(49, 15, 18),
+                AccentOff  = RGB(90, 29, 33),
+                Text       = RGB(250, 239, 236),
+                TextDim    = RGB(212, 164, 157),
+                Stroke     = RGB(228, 109, 100),
+                Accent     = RGB(245, 132, 118),
+                ToggleOn   = RGB(255, 159, 139),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://84878773664232",
+            Effect     = "Off",
+        },
+
+        --// CatV6: Cuervo/pájaro oscuro, casi negro total, muy dramático
+        CatV6 = {
+            Palette = {
+                Background = RGB(4, 4, 6),
+                Secondary  = RGB(10, 10, 13),
+                AccentOff  = RGB(26, 26, 32),
+                Text       = RGB(230, 232, 240),
+                TextDim    = RGB(145, 148, 162),
+                Stroke     = RGB(182, 185, 202),
+                Accent     = RGB(225, 228, 245),
+                ToggleOn   = RGB(250, 252, 255),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://71243183835089",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS FOCA V1-V5
+        --// ════════════════════════════════════════════════════════════════
+
+        --// FocaV1: Foca en manta rosa cálida, crema suave
+        FocaV1 = {
+            Palette = {
+                Background = RGB(248, 238, 242),
+                Secondary  = RGB(235, 218, 228),
+                AccentOff  = RGB(215, 192, 208),
+                Text       = RGB(58, 26, 44),
+                TextDim    = RGB(130, 88, 115),
+                Stroke     = RGB(202, 148, 180),
+                Accent     = RGB(238, 128, 175),
+                ToggleOn   = RGB(252, 108, 162),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://74115870855594",
+            Effect     = "Off",
+        },
+
+        --// FocaV2: Foca en la nieve, blanco-gris neutral limpio
+        FocaV2 = {
+            Palette = {
+                Background = RGB(248, 248, 250),
+                Secondary  = RGB(230, 232, 235),
+                AccentOff  = RGB(205, 208, 215),
+                Text       = RGB(38, 40, 50),
+                TextDim    = RGB(108, 112, 128),
+                Stroke     = RGB(165, 170, 188),
+                Accent     = RGB(75, 122, 185),
+                ToggleOn   = RGB(58, 108, 172),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://80818688784031",
+            Effect     = "Off",
+        },
+
+        --// FocaV3: Focas con estrellas azules, fondo celeste claro
+        FocaV3 = {
+            Palette = {
+                Background = RGB(215, 232, 252),
+                Secondary  = RGB(192, 215, 248),
+                AccentOff  = RGB(165, 195, 238),
+                Text       = RGB(18, 42, 80),
+                TextDim    = RGB(68, 108, 168),
+                Stroke     = RGB(108, 155, 218),
+                Accent     = RGB(48, 138, 228),
+                ToggleOn   = RGB(28, 118, 212),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://115523563707189",
+            Effect     = "Off",
+        },
+
+        --// FocaV4: Foca blanca acurrucada, crema-blanco muy suave
+        FocaV4 = {
+            Palette = {
+                Background = RGB(250, 248, 244),
+                Secondary  = RGB(235, 230, 224),
+                AccentOff  = RGB(210, 205, 196),
+                Text       = RGB(42, 38, 32),
+                TextDim    = RGB(115, 108, 98),
+                Stroke     = RGB(172, 165, 152),
+                Accent     = RGB(68, 62, 52),
+                ToggleOn   = RGB(48, 42, 35),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://98668315248208",
+            Effect     = "Off",
+        },
+
+        --// FocaV5: Foca tierna con decoraciones rosas, pastel cute
+        FocaV5 = {
+            Palette = {
+                Background = RGB(252, 240, 246),
+                Secondary  = RGB(240, 222, 234),
+                AccentOff  = RGB(220, 195, 214),
+                Text       = RGB(52, 24, 42),
+                TextDim    = RGB(128, 82, 112),
+                Stroke     = RGB(200, 140, 178),
+                Accent     = RGB(238, 118, 168),
+                ToggleOn   = RGB(252, 98, 155),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://88265953594980",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// TEMAS ESPECIALES ÚNICOS
+        --// ════════════════════════════════════════════════════════════════
+
+        PibbleV1 = {
+            Palette = {
+                Background = RGB(58, 63, 70),
+                Secondary  = RGB(88, 93, 100),
+                AccentOff  = RGB(118, 123, 128),
+                Text       = RGB(250, 248, 245),
+                TextDim    = RGB(200, 195, 190),
+                Stroke     = RGB(228, 180, 190),
+                Accent     = RGB(240, 200, 210),
+                ToggleOn   = RGB(255, 210, 220),
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://108798897997443",
+            Effect     = "Off",
+        },
+
+        --// ════════════════════════════════════════════════════════════════
+        --// EJEMPLO DE TEMA CON SLIDESHOW (FUTURO)
+        --// Descomenta y edita para usar
+        --// ════════════════════════════════════════════════════════════════
+
+        --// ════════════════════════════════════════════════════════════════
+        --// BETA V1 — BMW Slideshow (Oscuro, plateado, cinematográfico)
+        --// ════════════════════════════════════════════════════════════════
+
+        --// ════════════════════════════════════════════════════════════════
+        --// NEW V1 — Tema con 3 imágenes (Background + TitleBar + TabList)
+        --// ════════════════════════════════════════════════════════════════
+
+        --// NewV1: B&W cinematográfico — silueta, ángel, bosque neblinoso
+        NewV1 = {
+            Palette = {
+                Background = RGB(7,  7,  9),           -- Negro profundo
+                Secondary  = RGB(16, 16, 20),          -- Gris muy oscuro
+                AccentOff  = RGB(40, 40, 48),          -- Gris oscuro
+                Text       = RGB(242, 240, 246),       -- Blanco cálido
+                TextDim    = RGB(158, 155, 168),       -- Gris claro
+                Stroke     = RGB(198, 194, 210),       -- Gris medio
+                Accent     = RGB(238, 235, 248),       -- Casi blanco
+                ToggleOn   = RGB(255, 255, 255),       -- Blanco puro
+            },
+            Sound         = DEFAULT_SOUND,
+            Background    = "rbxassetid://116694913976993",   -- Silueta anime con luz
+            TitleBarImage = "rbxassetid://123832703562018",   -- Figura con alas sobre negro
+            TabListImage  = "rbxassetid://110216901962252",   -- Bosque neblinoso etéreo
+            Effect        = "Off",
+        },
+
+        BetaV1 = {
+            Palette = {
+                Background = RGB(8,   8,   8),
+                Secondary  = RGB(18,  18,  18),
+                AccentOff  = RGB(45,  45,  45),
+                Text       = RGB(230, 230, 230),
+                TextDim    = RGB(140, 140, 140),
+                Stroke     = RGB(200, 200, 200),
+                Accent     = RGB(255, 255, 255),
+                ToggleOn   = RGB(220, 220, 220),
+            },
+            Sound         = DEFAULT_SOUND,
+            Background    = "rbxassetid://92139403777307",
+            Effect        = "Off",
+            Images        = {
+                "rbxassetid://92139403777307",
+                "rbxassetid://110039764733291",
+                "rbxassetid://89200658480553",
+                "rbxassetid://102223475467392",
+                "rbxassetid://101979881884300",
+                "rbxassetid://127999847167646",
+                "rbxassetid://85613851039587",
+                "rbxassetid://85849599988114",
+            },
+            ImageInterval = 4,
+        },
+
+        Senju = {
+            Palette = {
+                Background  = RGB(14, 11, 18),       -- Negro violáceo (fondo de la imagen)
+                Secondary   = RGB(34, 24, 39),       -- Paneles
+                AccentOff   = RGB(62, 44, 70),       -- Pista apagada
+                Text        = RGB(250, 233, 235),    -- Blanco rosado (pelo)
+                TextDim     = RGB(178, 136, 162),    -- Rosa grisáceo
+                Stroke      = RGB(177, 130, 157),    -- Rosa medio (pelo)
+                Accent      = RGB(189, 125, 169),    -- Rosa del pelo
+                ToggleOn    = RGB(43, 165, 200),     -- Cian de los ojos
+                SliderFill  = RGB(43, 165, 200),     -- Cian de los ojos
+                SliderThumb = RGB(250, 233, 235),    -- Blanco rosado (pelo)
+                Border      = RGB(0, 0, 0),          -- Negro (líneas del borde)
+                BorderLight = RGB(214, 140, 190),        -- Rosa del pelo (brillo que gira)
+                BorderLight2 = RGB(120, 215, 255),       -- Celeste (brillo que gira)
+                WindowIcon  = RGB(255, 255, 255),        -- Sin tinte: se ven los iconos tal cual
+                Counter       = RGB(43, 165, 200),   -- Cian de los ojos (contador de jugadores)
+                PillBorderAlt = RGB(43, 165, 200),   -- Cian de los ojos (centro del borde del boombox)
+                TabActive   = RGB(122, 62, 98),      -- Rosa oscuro (texto legible encima)
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://134254312403992",
+            Effect     = "Off",
+            TransparentTabs = true,
+            WindowIcons = {
+                Minimize = "rbxassetid://104787356557493",
+                Maximize = "rbxassetid://90729980472687",
+                Close    = "rbxassetid://85353149479383",
+                Search   = "rbxassetid://134178291489737",
+            },
+            TabIcons   = {
+                Home       = "rbxassetid://120587369695851",
+                Favs       = "rbxassetid://111459127168430",
+                Themes     = "rbxassetid://122596161308177",
+                Effects    = "rbxassetid://134377269629340",
+                Shaders    = "rbxassetid://133141042475199",
+                Settings   = "rbxassetid://109339082430577",
+                Chat       = "rbxassetid://123323691686512",
+                Credits    = "rbxassetid://84659716153425",
+                Logo       = "rbxassetid://126164967306840",
+                Classic    = "rbxassetid://114013241588378",
+                Spotify    = "rbxassetid://74826410403659",
+                ["Fan Art"] = "rbxassetid://91692166638424",
+                Move       = "rbxassetid://107051839720153",
+                Map        = "rbxassetid://138211207920040",
+                Extra      = "rbxassetid://75590371235206",
+                Avatar     = "rbxassetid://97508939792418",
+                Emote      = "rbxassetid://101452871224485",
+                All        = "rbxassetid://139112968149605",
+                Color      = "rbxassetid://87440212637638",
+            },
+        },
+
+        SenjuV2 = {
+            Palette = {
+                Background  = RGB(14, 11, 18),       -- Negro violáceo (fondo de la imagen)
+                Secondary   = RGB(34, 24, 39),       -- Paneles
+                AccentOff   = RGB(62, 44, 70),       -- Pista apagada
+                Text        = RGB(250, 233, 235),    -- Blanco rosado (pelo)
+                TextDim     = RGB(178, 136, 162),    -- Rosa grisáceo
+                Stroke      = RGB(177, 130, 157),    -- Rosa medio (pelo)
+                Accent      = RGB(189, 125, 169),    -- Rosa del pelo
+                ToggleOn    = RGB(43, 165, 200),     -- Cian de los ojos
+                SliderFill  = RGB(43, 165, 200),     -- Cian de los ojos
+                SliderThumb = RGB(250, 233, 235),    -- Blanco rosado (pelo)
+                Border      = RGB(0, 0, 0),          -- Negro (líneas del borde)
+                BorderLight = RGB(214, 140, 190),        -- Rosa del pelo (brillo que gira)
+                BorderLight2 = RGB(120, 215, 255),       -- Celeste (brillo que gira)
+                WindowIcon  = RGB(255, 255, 255),        -- Sin tinte: se ven los iconos tal cual
+                Counter       = RGB(43, 165, 200),   -- Cian de los ojos (contador de jugadores)
+                PillBorderAlt = RGB(43, 165, 200),   -- Cian de los ojos (centro del borde del boombox)
+                TabActive   = RGB(122, 62, 98),      -- Rosa oscuro (texto legible encima)
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://134254312403992",
+            Sprite = {
+                Ids = {
+                    "rbxassetid://124677597886252",
+                    "rbxassetid://108041771290611",
+                    "rbxassetid://87404512004844",
+                    "rbxassetid://123655703584728",
+                    "rbxassetid://119856638535469",
+                    "rbxassetid://121679705129193",
+                    "rbxassetid://111389629006284",
+                    "rbxassetid://100094204519592",
+                    "rbxassetid://73738706471314",
+                    "rbxassetid://105532447101042",
+                    "rbxassetid://105153667301145",
+                    "rbxassetid://117169545585654",
+                    "rbxassetid://131259722394013",
+                    "rbxassetid://114559242668750",
+                    "rbxassetid://84955073732843",
+                    "rbxassetid://120477155543367",
+                    "rbxassetid://114328232248740",
+                    "rbxassetid://128100699494399",
+                },
+                Columns     = 4,
+                Rows        = 5,
+                FrameWidth  = 256,
+                FrameHeight = 192,
+                FrameCount  = 351,
+                FPS         = 24,
+            },
+            Effect     = "Off",
+            TransparentTabs = true,
+            WindowIcons = {
+                Minimize = "rbxassetid://104787356557493",
+                Maximize = "rbxassetid://90729980472687",
+                Close    = "rbxassetid://85353149479383",
+                Search   = "rbxassetid://134178291489737",
+            },
+            TabIcons   = {
+                Home       = "rbxassetid://120587369695851",
+                Favs       = "rbxassetid://111459127168430",
+                Themes     = "rbxassetid://122596161308177",
+                Effects    = "rbxassetid://134377269629340",
+                Shaders    = "rbxassetid://133141042475199",
+                Settings   = "rbxassetid://109339082430577",
+                Chat       = "rbxassetid://123323691686512",
+                Credits    = "rbxassetid://84659716153425",
+                Logo       = "rbxassetid://126164967306840",
+                Classic    = "rbxassetid://114013241588378",
+                Spotify    = "rbxassetid://74826410403659",
+                ["Fan Art"] = "rbxassetid://91692166638424",
+                Move       = "rbxassetid://107051839720153",
+                Map        = "rbxassetid://138211207920040",
+                Extra      = "rbxassetid://75590371235206",
+                Avatar     = "rbxassetid://97508939792418",
+                Emote      = "rbxassetid://101452871224485",
+                All        = "rbxassetid://139112968149605",
+                Color      = "rbxassetid://87440212637638",
+            },
+        },
+
+        --// Navidad: iconos navideños neón rosa/cian; paleta y fondo iguales a Senju por ahora
+        Navidad = {
+            Palette = {
+                Background  = RGB(14, 11, 18),       -- Negro violáceo (fondo de la imagen)
+                Secondary   = RGB(34, 24, 39),       -- Paneles
+                AccentOff   = RGB(62, 44, 70),       -- Pista apagada
+                Text        = RGB(250, 233, 235),    -- Blanco rosado (pelo)
+                TextDim     = RGB(178, 136, 162),    -- Rosa grisáceo
+                Stroke      = RGB(177, 130, 157),    -- Rosa medio (pelo)
+                Accent      = RGB(189, 125, 169),    -- Rosa del pelo
+                ToggleOn    = RGB(43, 165, 200),     -- Cian de los ojos
+                SliderFill  = RGB(43, 165, 200),     -- Cian de los ojos
+                SliderThumb = RGB(250, 233, 235),    -- Blanco rosado (pelo)
+                Border      = RGB(0, 0, 0),          -- Negro (líneas del borde)
+                BorderLight = RGB(214, 140, 190),        -- Rosa del pelo (brillo que gira)
+                BorderLight2 = RGB(120, 215, 255),       -- Celeste (brillo que gira)
+                WindowIcon  = RGB(255, 255, 255),        -- Sin tinte: se ven los iconos tal cual
+                Counter       = RGB(43, 165, 200),   -- Cian de los ojos (contador de jugadores)
+                PillBorderAlt = RGB(43, 165, 200),   -- Cian de los ojos (centro del borde del boombox)
+                TabActive   = RGB(122, 62, 98),      -- Rosa oscuro (texto legible encima)
+                SubText     = RGB(255, 255, 255),    -- Blanco: texto de abajo del boombox legible sobre la imagen
+            },
+            Sound      = DEFAULT_SOUND,
+            Background = "rbxassetid://92793299414952",    -- fondo navideño
+            Effect     = "Off",
+            TransparentTabs = true,
+            WindowIcons = {
+                Minimize = "rbxassetid://130923913926866",
+                Maximize = "rbxassetid://84935749559645",
+                Close    = "rbxassetid://79915397851147",
+                Search   = "rbxassetid://103718754472084",
+            },
+            TabIcons   = {
+                Home       = "rbxassetid://81919925366997",
+                Favs       = "rbxassetid://90276654086539",
+                Themes     = "rbxassetid://121761877183306",
+                Effects    = "rbxassetid://118470467091658",
+                Shaders    = "rbxassetid://121516695396153",
+                Settings   = "rbxassetid://136437153622721",
+                Chat       = "rbxassetid://90801908272788",
+                Credits    = "rbxassetid://137222495655683",
+                Logo       = "rbxassetid://105652231206420",
+                Classic    = "rbxassetid://76396878490762",
+                Spotify    = "rbxassetid://91282617952227",
+                ["Fan Art"] = "rbxassetid://113024175920519",
+                Move       = "rbxassetid://82706638436242",
+                Map        = "rbxassetid://70792781777115",
+                Extra      = "rbxassetid://135580644913204",
+                Avatar     = "rbxassetid://133199717558999",
+                Emote      = "rbxassetid://77565536673044",
+                All        = "rbxassetid://71005435182486",
+                Color      = "rbxassetid://123739068748079",
+            },
+        },
+
+        --[[
+        SakuraTheme = {
+            Palette = {
+                Background = RGB(250, 240, 245),
+                Secondary  = RGB(240, 220, 230),
+                AccentOff  = RGB(220, 190, 205),
+                Text       = RGB(45, 25, 35),
+                TextDim    = RGB(120, 90, 105),
+                Stroke     = RGB(190, 150, 170),
+                Accent     = RGB(255, 120, 180),
+                ToggleOn   = RGB(255, 90, 160),
+            },
+            Sound         = "rbxassetid://123456789",
+            Effect        = "Off",
+            Images        = {
+                "rbxassetid://111",
+                "rbxassetid://222",
+                "rbxassetid://333",
+            },
+            ImageInterval = 5,
+        },
+        ]]
+
+    },
+
+}
